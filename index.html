@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summit Roofing | Fictional portfolio demonstration</title>
+  <meta name="description" content="Summit Roofing is a fictional residential roofing company, designed and built as an interactive portfolio demonstration.">
+  <meta name="theme-color" content="#F6F8FC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2318254D' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2359D5E8' d='M4 25 15 7v18z'/%3E%3Cpath fill='%23A7A4FF' d='m17 7 11 18H17z'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Entrance states only apply with JavaScript, and never for longer than two seconds
+    document.documentElement.classList.add("js", "is-waiting");
+    setTimeout(() => document.documentElement.classList.remove("is-waiting"), 2000);
+  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header" data-tone="light">
+    <a class="logo" href="#top" aria-label="Summit Roofing, back to top">
+      <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M0 24 13 0v24z"/><path d="m15 0 13 24H15z"/></svg>
+      <span>Summit Roofing</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#anatomy">Anatomy</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#materials">Materials</a></li>
+        <li><a href="#concepts">Concepts</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <a class="button button-small" href="#quote">Request a quote</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- The roof stays in view while the hero and the story scroll past it -->
+    <div class="journey" id="top">
+      <div class="stage">
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+        <noscript><picture><source media="(max-aspect-ratio: 9/10)" srcset="assets/images/roof-poster-tall.webp"><img class="stage-poster" src="assets/images/roof-poster.webp" alt="" width="1920" height="1200"></picture></noscript>
+        <div class="hotspots" aria-hidden="true"></div>
+      </div>
+
+      <div class="journey-content">
+        <section class="hero" data-tone="light" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title">Built beyond expectations.</h1>
+            <p class="hero-lede">Thoughtful craftsmanship. Protection engineered for tomorrow.</p>
+            <div class="hero-actions">
+              <a class="button" href="#quote">Request a quote</a>
+              <a class="link" href="#anatomy">Explore the roof <svg class="arrow down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+            </div>
+          </div>
+          <p class="hero-note"><span>A fictional company, made as a portfolio demonstration</span></p>
+        </section>
+
+        <section class="story" id="anatomy" data-tone="dark" aria-labelledby="story-title">
+          <h2 class="visually-hidden" id="story-title">How a roof goes together</h2>
+          <article class="chapter" id="layer-frame"><div class="chapter-text">
+            <h3>It starts with a frame.</h3>
+            <p>Rafters carry everything above them. Their spacing and condition decide what the roof can hold.</p>
+          </div></article>
+          <article class="chapter" id="layer-deck"><div class="chapter-text">
+            <h3>Then a solid deck.</h3>
+            <p>Boards tie the rafters together and give every later layer something firm to hold on to.</p>
+          </div></article>
+          <article class="chapter" id="layer-membrane"><div class="chapter-text">
+            <h3>A second skin.</h3>
+            <p>When wind drives rain past the outer surface, the membrane carries it down to the gutter.</p>
+          </div></article>
+          <article class="chapter" id="layer-battens"><div class="chapter-text">
+            <h3>Room to breathe.</h3>
+            <p>Timber battens lift the metal clear of the membrane, so air can move and damp can dry out.</p>
+          </div></article>
+          <article class="chapter" id="layer-metal"><div class="chapter-text">
+            <h3>Metal that locks together.</h3>
+            <p>Long panels join along raised seams, which keeps the fixings out of the weather.</p>
+          </div></article>
+
+          <div class="explore" id="explore">
+            <div class="explore-inner">
+              <div class="explore-panel">
+                <h3>Now take it apart.</h3>
+                <label class="slider-label" for="separate">Separate the layers</label>
+                <input class="slider" id="separate" type="range" min="0" max="100" value="45" aria-describedby="separate-help">
+                <p class="help" id="separate-help">Drag the roof to turn it, or choose a part below.</p>
+                <div class="parts" role="group" aria-label="Roof parts">
+                  <button type="button" data-part="ridge" aria-pressed="true">Ridge cap</button>
+                  <button type="button" data-part="metal" aria-pressed="false">Standing seam</button>
+                  <button type="button" data-part="battens" aria-pressed="false">Air gap</button>
+                  <button type="button" data-part="membrane" aria-pressed="false">Membrane</button>
+                  <button type="button" data-part="gutter" aria-pressed="false">Gutter</button>
+                  <button type="button" data-part="frame" aria-pressed="false">Rafters</button>
+                </div>
+                <p class="part-note" aria-live="polite">Covers the joint where the two slopes meet, the highest and most exposed line on the roof.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="services section ridge" id="services" data-tone="light" aria-labelledby="services-title">
+      <div class="services-head">
+        <h2 id="services-title" class="title">Three ways to look after a roof.</h2>
+        <p class="intro">Try each one. The pictures are working demonstrations, so you can build, mend and look inside.</p>
+      </div>
+
+      <div class="bento">
+        <article class="tile install" aria-labelledby="install-title">
+          <div class="install-view" data-stage="4">
+            <img src="assets/images/stage-1-800.webp" srcset="assets/images/stage-1-800.webp 800w, assets/images/stage-1-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="1360" loading="lazy" decoding="async" alt="A house with its bare timber roof frame showing">
+            <img src="assets/images/stage-2-800.webp" srcset="assets/images/stage-2-800.webp 800w, assets/images/stage-2-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="1360" loading="lazy" decoding="async" alt="The same house with a timber deck over the frame">
+            <img src="assets/images/stage-3-800.webp" srcset="assets/images/stage-3-800.webp 800w, assets/images/stage-3-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="1360" loading="lazy" decoding="async" alt="The same house with a cyan membrane and battens over the deck">
+            <img src="assets/images/stage-4-800.webp" srcset="assets/images/stage-4-800.webp 800w, assets/images/stage-4-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="1360" loading="lazy" decoding="async" alt="The same house with a finished indigo metal roof">
+          </div>
+          <div class="tile-text">
+            <h3 id="install-title">Roof installation</h3>
+            <p>A complete new roof, built up from the frame one layer at a time.</p>
+            <a class="link" href="#quote" data-service="installation">Ask about installation <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+          </div>
+          <fieldset class="steps">
+            <legend class="visually-hidden">Construction stage</legend>
+            <label><input type="radio" name="stage" value="1"><span>Frame</span></label>
+            <label><input type="radio" name="stage" value="2"><span>Deck</span></label>
+            <label><input type="radio" name="stage" value="3"><span>Membrane</span></label>
+            <label><input type="radio" name="stage" value="4" checked><span>Metal</span></label>
+          </fieldset>
+        </article>
+
+        <article class="tile repair" aria-labelledby="repair-title">
+          <div class="tile-text">
+            <h3 id="repair-title">Roof repair</h3>
+            <p>Missing shingles, lifted seams and leaks, fixed without replacing what still works.</p>
+          </div>
+          <div class="repair-view" role="group" aria-label="Repair demonstration"></div>
+          <div class="repair-foot">
+            <p class="repair-status" role="status"></p>
+            <a class="link" href="#quote" data-service="repair">Ask about a repair <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="tile inspect" aria-labelledby="inspect-title">
+          <div class="inspect-view">
+            <img src="assets/images/inspect-900.webp" srcset="assets/images/inspect-900.webp 900w, assets/images/inspect-1500.webp 1500w, assets/images/inspect-2000.webp 2000w" sizes="100vw" width="2000" height="1100" loading="lazy" decoding="async" alt="A house with a dark metal roof, seen from above">
+            <img class="inside" src="assets/images/inspect-frame-900.webp" srcset="assets/images/inspect-frame-900.webp 900w, assets/images/inspect-frame-1500.webp 1500w, assets/images/inspect-frame-2000.webp 2000w" sizes="100vw" width="2000" height="1100" loading="lazy" decoding="async" alt="">
+            <button class="lens" type="button" aria-label="Inspection lens. Use the arrow keys to move it across the roof.">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle class="ticks" cx="100" cy="100" r="88"/></svg>
+            </button>
+          </div>
+          <div class="inspect-text">
+            <h3 id="inspect-title">Roof inspections</h3>
+            <p>A look at what is visible and what is not. Move the lens to see the structure, or choose a place to check.</p>
+            <ul class="checks">
+              <li><button type="button" data-x="41" data-y="13"><b>Chimney</b> <span>Is the flashing still sealed where brick meets metal?</span></button></li>
+              <li><button type="button" data-x="56" data-y="47"><b>Rooflights</b> <span>Are the edges tight, and is water getting around them?</span></button></li>
+              <li><button type="button" data-x="33" data-y="66"><b>Eaves</b> <span>Do the rafter ends show damp, movement or decay?</span></button></li>
+              <li><button type="button" data-x="68" data-y="56"><b>Structure</b> <span>Are the rafters straight and evenly loaded?</span></button></li>
+            </ul>
+            <a class="link" href="#quote" data-service="inspection">Ask about an inspection <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="change section" id="change" data-tone="light" aria-labelledby="change-title">
+      <div class="change-head">
+        <h2 id="change-title" class="title">Same house. New roof.</h2>
+        <p class="intro">An illustrative concept, modeled in 3D. This is not a customer project.</p>
+      </div>
+      <figure class="compare" style="--p: 50">
+        <div class="compare-frame">
+          <img src="assets/images/house-after-900.webp" srcset="assets/images/house-after-900.webp 900w, assets/images/house-after-1500.webp 1500w, assets/images/house-after-2000.webp 2000w" sizes="(max-width: 900px) 100vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" draggable="false" alt="After: the house with a new indigo standing-seam metal roof, rooflights and straight gutters">
+          <img class="before" src="assets/images/house-before-900.webp" srcset="assets/images/house-before-900.webp 900w, assets/images/house-before-1500.webp 1500w, assets/images/house-before-2000.webp 2000w" sizes="(max-width: 900px) 100vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" draggable="false" alt="Before: the same house with worn shingles, holes, moss and a sagging gutter">
+          <span class="tag tag-before" aria-hidden="true">Before</span>
+          <span class="tag tag-after" aria-hidden="true">After</span>
+          <span class="divider" aria-hidden="true"><i><svg viewBox="0 0 44 20"><path d="M14 3 6 10l8 7M30 3l8 7-8 7"/></svg></i></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the roof before and after" aria-valuetext="Half before, half after">
+        </div>
+      </figure>
+    </section>
+
+    <section class="materials section" id="materials" data-tone="dark" aria-labelledby="materials-title">
+      <div class="materials-view" data-on="metal">
+        <img data-material="metal" src="assets/images/mat-metal-900.webp" srcset="assets/images/mat-metal-900.webp 900w, assets/images/mat-metal-1800.webp 1800w" sizes="100vw" width="1800" height="1200" loading="lazy" decoding="async" alt="Indigo standing-seam metal roof">
+        <img data-material="slate" src="assets/images/mat-slate-900.webp" srcset="assets/images/mat-slate-900.webp 900w, assets/images/mat-slate-1800.webp 1800w" sizes="100vw" width="1800" height="1200" loading="lazy" decoding="async" alt="Blue-gray slate roof">
+        <img data-material="clay" src="assets/images/mat-clay-900.webp" srcset="assets/images/mat-clay-900.webp 900w, assets/images/mat-clay-1800.webp 1800w" sizes="100vw" width="1800" height="1200" loading="lazy" decoding="async" alt="Terracotta clay tile roof">
+        <img data-material="cedar" src="assets/images/mat-cedar-900.webp" srcset="assets/images/mat-cedar-900.webp 900w, assets/images/mat-cedar-1800.webp 1800w" sizes="100vw" width="1800" height="1200" loading="lazy" decoding="async" alt="Pale cedar shingle roof">
+      </div>
+      <div class="materials-panel">
+        <h2 id="materials-title" class="materials-title">Try on a material</h2>
+        <fieldset class="swatches">
+          <legend class="visually-hidden">Roof material</legend>
+          <label><input type="radio" name="material" value="metal" checked><span>Metal</span></label>
+          <label><input type="radio" name="material" value="slate"><span>Slate</span></label>
+          <label><input type="radio" name="material" value="clay"><span>Clay</span></label>
+          <label><input type="radio" name="material" value="cedar"><span>Cedar</span></label>
+        </fieldset>
+        <div class="material-notes">
+          <p data-material="metal"><b>Metal.</b> Light, with long uninterrupted lines and few joints for water to find.</p>
+          <p data-material="slate"><b>Slate.</b> Split natural stone. Heavy, so the frame has to be ready for it.</p>
+          <p data-material="clay"><b>Clay.</b> Fired tiles with deep shadow and a rolling edge. Also heavy.</p>
+          <p data-material="cedar"><b>Cedar.</b> Warm when new, silver as it weathers. It needs the most upkeep.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="concepts section ridge" id="concepts" data-tone="dark" aria-labelledby="concepts-title">
+      <div class="concepts-head">
+        <h2 id="concepts-title" class="title">What a roof can be.</h2>
+        <p class="intro">Three original concept houses, each led by its roofline. None of them has been built.</p>
+      </div>
+
+      <figure class="concept concept-ridge">
+        <div class="frame"><img src="assets/images/concept-ridge-900.webp" srcset="assets/images/concept-ridge-900.webp 900w, assets/images/concept-ridge-1500.webp 1500w, assets/images/concept-ridge-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 88vw" width="2200" height="1200" loading="lazy" decoding="async" alt="A long, low house under a single dark blue metal roof, beside a pool"></div>
+        <figcaption>
+          <svg class="profile" viewBox="0 0 160 70" aria-hidden="true"><path pathLength="1" d="M4 66V44L80 4l76 40v22"/></svg>
+          <h3>Long Ridge</h3>
+          <p>One unbroken ridge shelters every room, with a deep overhang on the pool side.</p>
+          <p class="fact">Pitch 30°</p>
+        </figcaption>
+      </figure>
+
+      <figure class="concept concept-gables">
+        <div class="frame"><img src="assets/images/concept-gables-900.webp" srcset="assets/images/concept-gables-900.webp 900w, assets/images/concept-gables-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw" width="1600" height="1700" loading="lazy" decoding="async" alt="Three steep gabled houses joined together in indigo, white and navy"></div>
+        <figcaption>
+          <svg class="profile" viewBox="0 0 160 70" aria-hidden="true"><path pathLength="1" d="M4 66V36l22-28 22 28v30V44l20-22 20 22v22V34l24-30 24 30v32"/></svg>
+          <h3>Three Gables</h3>
+          <p>Three volumes share their walls but keep their own height, pitch and color.</p>
+          <p class="fact">Pitch 44° to 50°</p>
+        </figcaption>
+      </figure>
+
+      <figure class="concept concept-butterfly">
+        <div class="frame"><img src="assets/images/concept-butterfly-900.webp" srcset="assets/images/concept-butterfly-900.webp 900w, assets/images/concept-butterfly-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 56vw" width="1800" height="1350" loading="lazy" decoding="async" alt="A white house with an inverted, V-shaped cyan metal roof"></div>
+        <figcaption>
+          <svg class="profile" viewBox="0 0 160 70" aria-hidden="true"><path pathLength="1" d="M4 66V14l76 24 76-24v52"/></svg>
+          <h3>Butterfly</h3>
+          <p>The roof turns upward at the edges for taller windows, and drains to a central valley.</p>
+          <p class="fact">Pitch 13°</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="about section" id="about" data-tone="light" aria-labelledby="about-title">
+      <div class="about-inner">
+        <div class="about-text">
+          <h2 id="about-title" class="title">First the line. Then the roof.</h2>
+          <p>Summit Roofing is a fictional residential roofing company. It was created as a portfolio demonstration, to show how careful drawing, clear information and movement can explain a trade most people only see from the street.</p>
+          <p>Every house here is an original 3D model. There are no customers, reviews or awards to show, because the company does not exist.</p>
+        </div>
+        <div class="about-visual">
+          <img src="assets/images/house-after-900.webp" srcset="assets/images/house-after-900.webp 900w, assets/images/house-after-1500.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A white house with an indigo metal roof, as a line drawing and as a finished model">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote section ridge" id="quote" data-tone="indigo" aria-labelledby="quote-title">
+      <div class="quote-text">
+        <h2 id="quote-title" class="title">Tell us about your roof.</h2>
+        <p class="intro">This form is a prototype. It checks what you type, then stops. Nothing is sent or stored.</p>
+        <svg class="quote-house" viewBox="0 0 400 260" aria-hidden="true">
+          <path class="ghost" d="M20 250h360M60 250V130M340 250V130M24 152 200 30l176 122M250 65V30h36v60M170 250v-70h60v70M88 165h50v42H88zM262 165h50v42h-50z"/>
+          <path class="live" pathLength="1" d="M20 250h40V130M60 250h280V130M24 152 200 30l176 122"/>
+        </svg>
+      </div>
+
+      <div class="quote-panel">
+        <form id="quote-form" novalidate>
+          <fieldset class="choice" id="service-field">
+            <legend>What do you need?</legend>
+            <label><input type="radio" name="service" value="installation" required aria-describedby="service-error"><span>Installation</span></label>
+            <label><input type="radio" name="service" value="repair"><span>Repair</span></label>
+            <label><input type="radio" name="service" value="inspection"><span>Inspection</span></label>
+            <label><input type="radio" name="service" value="unsure"><span>Not sure yet</span></label>
+            <p class="error" id="service-error" hidden></p>
+          </fieldset>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="error" id="email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="details">Details <span>(optional)</span></label>
+            <textarea id="details" name="details" rows="3"></textarea>
+          </div>
+          <button class="button" type="submit" disabled>Check my request</button>
+          <noscript><p class="help">The form demonstration needs JavaScript.</p></noscript>
+        </form>
+        <div class="done" id="form-done" tabindex="-1" hidden>
+          <h3>Everything checks out.</h3>
+          <p>In a real site, your request would be on its way. This is a demonstration, so nothing was sent or stored.</p>
+          <button class="button" type="button" id="form-again">Start again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-tone="dark">
+    <div class="footer-top">
+      <p>Summit Roofing is a fictional company, made as a portfolio demonstration. It offers no real services.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#anatomy">Anatomy</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#change">Before and after</a></li>
+          <li><a href="#materials">Materials</a></li>
+          <li><a href="#concepts">Concepts</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#quote">Quote</a></li>
+        </ul>
+      </nav>
+      <a class="link" href="#top">Back to the top <svg class="arrow up" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5 8 3l4.5 4.5"/></svg></a>
+    </div>
+    <p class="wordmark" aria-hidden="true"><span>Summit</span></p>
+  </footer>
+</body>
+</html>
